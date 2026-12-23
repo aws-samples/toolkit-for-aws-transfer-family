@@ -1165,7 +1165,7 @@ The region the Cognito user pool is located in. This is used to ensure the corre
 
 **config/cognito_client_secret_arn**
 
-The ARN of an AWS Secrets Manager secret that contains the Cognito app client secret. This is required when using a confidential app client (one configured with a client secret). The secret value can be either a plain string containing the client secret, or a JSON object with a `client_secret` key. When configured, the module computes a `SECRET_HASH` and includes it in authentication requests.
+The ARN of an AWS Secrets Manager secret that contains the Cognito app client secret. This is required when using a confidential app client (one configured with a client secret). The secret value can be either a plain string containing the client secret, or a JSON object with a `client_secret` key. Secrets that Amazon Cognito publishes to Secrets Manager for the app client, which are JSON objects with a `clientSecretValue` key, are also supported. When configured, the module computes a `SECRET_HASH` and includes it in authentication requests.
 
 ***Type:*** String
 

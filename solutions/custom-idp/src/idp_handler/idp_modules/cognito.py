@@ -69,10 +69,10 @@ def handle_auth(
         secret_value = util.fetch_secret_cache(secret_cache, cognito_client_secret_arn)
         if secret_value is None:
             raise CognitoIdpModuleError("Failed to retrieve Cognito client secret from Secrets Manager.")
-        # Support both plain string secrets and JSON secrets with a "client_secret" key
+        # Support plain string secrets and JSON secrets with a "client_secret" or "clientSecretValue" key
         try:
             secret_json = json.loads(secret_value)
-            cognito_client_secret = secret_json.get("client_secret", secret_value)
+            cognito_client_secret = secret_json.get("client_secret") or secret_json.get("clientSecretValue", secret_value)
         except (json.JSONDecodeError, TypeError):
             cognito_client_secret = secret_value
 
